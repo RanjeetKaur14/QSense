@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Q-Sense",
+    "slug": "qsense",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E7E4D6",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#E7E4D6"
+    },
+    "android": {
+      "package": "com.qsense.app",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "extra": {
+      "apiBaseUrl": "http://192.168.1.5:8000",
+      "useMocks": true
+    }
+  }
+}
