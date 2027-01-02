@@ -1,4 +1,6 @@
-
+"""
+The ONE shared FastAPI application (integration rule #9).
+"""
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse

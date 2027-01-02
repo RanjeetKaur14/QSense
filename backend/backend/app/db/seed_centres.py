@@ -1,11 +1,4 @@
-"""
-Seed data — owned by Role 1.
 
-Run with: python -m app.db.seed_centres
-
-Populates centres + services demo data per master spec §42.
-Also sets Centre.geom from lat/lng so PostGIS distance queries work.
-"""
 from datetime import time
 
 from sqlalchemy import func
@@ -52,12 +45,7 @@ CENTRES = [
         closing_time=time(16, 30),
         is_active=True,
     ),
-    # --- Added 2026-08-23: a second centre of each type, so Compare
-    # Centres (master spec §24/§26) has more than one real candidate to
-    # rank instead of always trivially returning its own single centre.
-    # See app/services/lookups.py for the matching-logic change this
-    # relies on (services are now compared by `name`, not `service_id`,
-    # since service_id is a per-centre primary key).
+
     dict(
         centre_id="centre_004",
         name="Aadhaar Seva Kendra - Indirapuram",
@@ -199,14 +187,7 @@ SERVICES = [
         estimated_processing_time_max=45,
         is_active=True,
     ),
-    # --- Added 2026-08-23: services at the three new centres above.
-    # `name` is deliberately identical to the matching original service
-    # (e.g. "New Aadhaar" at both centre_001 and centre_004) — that
-    # shared name is what get_centres_offering_service() now matches on
-    # for Compare Centres. service_id must still be unique per row (it
-    # is the table's primary key), so each gets its own "_c4"/"_c5"/"_c6"
-    # suffix rather than reusing the original ID.
-    # Aadhaar Seva Kendra - Indirapuram (centre_004)
+
     dict(
         service_id="aadhaar_new_c4",
         centre_id="centre_004",
@@ -324,13 +305,7 @@ def seed(db: Session):
             centre.geom = func.ST_SetSRID(
                 func.ST_MakePoint(c["longitude"], c["latitude"]), 4326
             )
-        # INTEGRATION NOTE: the `is_postgres` guard is new — Role 1's
-        # original seed script always ran the ST_SetSRID assignment.
-        # This environment has no real PostGIS instance available for
-        # automated testing, so on SQLite we skip populating `geom` and
-        # rely on the haversine fallback already built into
-        # app/services/distance.py. Against a real Postgres/PostGIS
-        # database this behaves exactly as Role 1 wrote it.
+
 
     for s in SERVICES:
         if db.query(Service).filter_by(service_id=s["service_id"]).first():

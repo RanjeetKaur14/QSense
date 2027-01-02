@@ -6,19 +6,9 @@ for a centre+service pair, without requiring the caller to already know
 current_token (which GET /api/v1/eta requires as an input, since it's
 written for a user who is about to submit their own reading).
 
-WHY THIS EXISTS: Scenario A's TokenEntryScreen asks a person to type
-"the number on the board right now" from a blank field every time, even
-though that exact number was very likely just reported by someone else
-minutes ago and is already sitting in queue_states. This endpoint lets
-the frontend pre-fill that field with the last known value (and how old
-it is) instead of always starting from nothing — the person can still
-overwrite it if the board has moved on since.
-
 Returns 200 with null fields (not 404) when there is no queue state yet
 for this pair — that is a legitimate, common state (a brand-new
-centre+service with no reports at all), not an error, and the frontend
-should just leave its field blank in that case rather than having to
-branch on a caught exception for something this routine.
+centre+service with no reports at all), not an error.
 """
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session

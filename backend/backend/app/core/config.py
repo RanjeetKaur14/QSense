@@ -8,21 +8,10 @@ assumed DEFAULT_GEOFENCE_RADIUS_M would live here as a fallback. Role 4
 introduced no new config keys. This file is therefore Role 2's original,
 kept verbatim, with no changes needed since it already reserved a slot
 for Role 1's geofence default.
-
-FIX (2026-08-23): python-dotenv was already listed in requirements.txt
-but nothing ever called load_dotenv() — a .env file sitting in backend/
-was silently ignored unless you passed uvicorn's separate --env-file
-flag by hand. This now loads backend/.env automatically (if present)
-before any setting below is read, so `uvicorn app.main:app --reload` on
-its own picks up whatever's in .env with no extra flags.
 """
 
 import os
 from functools import lru_cache
-
-from dotenv import load_dotenv
-
-load_dotenv()
 
 
 class Settings:
